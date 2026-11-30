@@ -9,9 +9,7 @@
 ## Part 2 - Dockerfiles
 
 Commands:
-
 docker build -t library-backend:v1 ./backend
-
 docker build -t library-frontend:v1 ./frontend
 
 Images created successfully.
@@ -61,4 +59,20 @@ frontend-69d79954c5-7kvff   1/1     Running   0          3m      10.244.2.3   de
 frontend-69d79954c5-q2mcr   1/1     Running   0          3m      10.244.1.5   desktop-worker    <none>           <none>
 
 
+## Part 6 - Persistence
+
+Command:
+kubectl delete pod -l app=db
+
+Wait for replacement:
+kubectl rollout status deployment/db
+
+Verification:
+curl http://localhost:8080/api/books
+
+curl http://localhost:8080/api/books
+[{"id":1,"title":"Wings of Fire","author":"A. P. J. Abdul Kalam","borrowed_by":"Ananya R"},{"id":2,"title":"The Guide","author":"R. K. Narayan","borrowed_by":null},{"id":3,"title":"Malgudi Days","author":"R. K. Narayan","borrowed_by":"Kiran S"},{"id":4,"title":"Operating System Concepts","author":"Silberschatz, Galvin, Gagne","borrowed_by":null},{"id":5,"title":"Computer Networks","author":"Andrew S. Tanenbaum","borrowed_by":"Meera P"},{"id":6,"title":"anotherbook","author":"new_author","borrowed_by":null}]
+
+The previously added book was still present after
+the database pod was recreated.
 
