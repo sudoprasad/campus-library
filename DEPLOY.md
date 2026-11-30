@@ -76,3 +76,44 @@ curl http://localhost:8080/api/books
 The previously added book was still present after
 the database pod was recreated.
 
+
+## Part 7 - Release v2 and Rollback
+
+Changed backend/src/version.js to v2.
+
+Built image:
+
+docker build -t sudoprasad/library-backend:v2 ./backend
+
+Pushed image:
+
+docker push sudoprasad/library-backend:v2
+
+Updated deployment:
+
+kubectl apply -f k8s/backend-deployment.yaml
+
+Verified Backend v2.
+
+Rollout history before rollback:
+
+> kubectl rollout history deployment/backend
+deployment.apps/backend 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+
+Rollback:
+
+kubectl rollout undo deployment/backend
+
+Verified Backend v1.
+
+Rollout history after rollback:
+
+> kubectl rollout history deployment/backend
+deployment.apps/backend 
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
+

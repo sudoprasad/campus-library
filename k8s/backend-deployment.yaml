@@ -20,7 +20,7 @@ spec:
       containers:
         - name: backend
 
-          image: sudoprasad/library-backend:v1
+          image: sudoprasad/library-backend:v2
 
           ports:
             - containerPort: 5001
