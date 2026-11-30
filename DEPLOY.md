@@ -32,3 +32,33 @@ Frontend image:
 sudoprasad/library-frontend:v1
 
 Both images pushed successfully and repositories are public.
+
+## Part 5 - K8s
+kubectl create secret generic db-secret \
+  --from-literal=DB_USER=librarian \
+  --from-literal=DB_PASSWORD='<password>'
+  
+kubectl describe secret db-secret
+Name:         db-secret
+Namespace:    default
+Labels:       <none>
+Annotations:  <none>
+
+Type:  Opaque
+
+Data
+====
+DB_PASSWORD:  14 bytes
+DB_USER:      9 bytes
+
+
+> kubectl get pods -o wide
+NAME                        READY   STATUS    RESTARTS   AGE     IP           NODE              NOMINATED NODE   READINESS GATES
+backend-66f476996c-hbbtk    1/1     Running   0          4m20s   10.244.2.2   desktop-worker2   <none>           <none>
+backend-66f476996c-x4gvk    1/1     Running   0          4m20s   10.244.1.4   desktop-worker    <none>           <none>
+db-656d85d7b6-p9szq         1/1     Running   0          6m34s   10.244.1.3   desktop-worker    <none>           <none>
+frontend-69d79954c5-7kvff   1/1     Running   0          3m      10.244.2.3   desktop-worker2   <none>           <none>
+frontend-69d79954c5-q2mcr   1/1     Running   0          3m      10.244.1.5   desktop-worker    <none>           <none>
+
+
+
