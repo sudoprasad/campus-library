@@ -2,7 +2,6 @@
 
 A small web app the college library uses to track its books and who has borrowed each one.
 
-You do not need to change any application code, except the two places this README points out.
 
 ## Parts
 
